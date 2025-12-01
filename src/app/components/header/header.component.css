@@ -1,0 +1,14 @@
+.navbar {
+  padding: 15 px;
+  margin: 5px;
+  background-color: rgb(0, 0, 31);
+}
+
+.navbar-brand {
+
+  font-weight: bold;
+}
+
+.nav-link:hover {
+  color: #f4a261 !important;
+}

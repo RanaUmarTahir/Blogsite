@@ -1,0 +1,132 @@
+<div class="blog" *ngIf="blogs.length > 0; else noBlogs">
+  <div *ngFor="let blog of blogs">
+    <strong class="fs-4">Posted by: {{ blog.name }}</strong> <br />
+
+    <img
+      *ngIf="blog.image_url"
+      [src]="'http://localhost:5000/uploads/' + blog.image_url"
+      alt="Blog Image"
+      width="300"
+    />
+
+    <h2>Blog Title: {{ blog.title }}</h2>
+    <p>{{ blog.content }}</p>
+    <small> Posted: {{ blog.created_at | date }} </small>
+    <div class="reactions">
+      <button
+        (click)="toggleReaction(blog.id)"
+        [style.color]="blogReactions[blog.id] ? 'blue' : 'black'"
+      >
+        Like
+      </button>
+
+      <span *ngIf="reactions[blog.id]"
+        >Likes: {{ reactions[blog.id].likes }}
+      </span>
+    </div>
+
+    <div class="comments-section">
+      <input
+        type="text"
+        [(ngModel)]="commentText[blog.id]"
+        placeholder="Write a comment..."
+      />
+      <button (click)="addComment(blog.id)">Post</button>
+
+     <div *ngIf="comments[blog.id]?.length">
+  <div class="comment" *ngIf="!expandedComments[blog.id]">
+    <ng-container *ngIf="comments[blog.id][0] as c">
+      <label>— {{ c.user_name }} ({{ c.created_at | date : "short" }})</label>
+      <p>{{ c.content }}</p>
+
+      <label
+        (click)="toggleCommentReaction(c.id)"
+        [style.color]="cReactions[c.id] ? 'blue':'black'"
+        >Like</label
+      >
+      <span *ngIf="commentReactions[c.id]"
+        >Likes: {{ commentReactions[c.id].likes }}</span
+      >
+
+      <label (click)="showReplyInput(c.id)">Reply</label>
+
+      <div *ngIf="replyInput[c.id]">
+        <input
+          type="text"
+          [(ngModel)]="replyText[c.id]"
+          placeholder="Write a reply..."
+        />
+        <button (click)="addReply(c.id, blog.id)">Post Reply</button>
+      </div>
+
+      <div class="replies" *ngIf="c.replies && c.replies.length">
+        <div class="reply" *ngFor="let reply of c.replies">
+          <label
+            >↳ {{ reply.user_name }} ({{
+              reply.created_at | date : "short"
+            }})</label
+          >
+          <p>{{ reply.content }}</p>
+          <label (click)="toggleCommentReaction(reply.id)">Like</label>
+          <span *ngIf="commentReactions[reply.id]"
+            >Likes: {{ commentReactions[reply.id].likes }}</span
+          >
+        </div>
+      </div>
+    </ng-container><br>
+    <label (click)="toggleComments(blog.id)">
+      See all comments
+    </label>
+  </div>
+
+    <div *ngIf="expandedComments[blog.id]" >
+    <div class="comment" *ngFor="let c of comments[blog.id]">
+      <label>— {{ c.user_name }} ({{ c.created_at | date : "short" }})</label>
+      <p>{{ c.content }}</p>
+
+      <label
+        (click)="toggleCommentReaction(c.id)"
+        [style.color]="cReactions[c.id] ? 'blue':'black'"
+        >Like</label
+      >
+      <small *ngIf="commentReactions[c.id]"
+        >Likes: {{ commentReactions[c.id].likes }}</small
+      >
+
+      <label (click)="showReplyInput(c.id)" >Reply</label>
+
+      <div *ngIf="replyInput[c.id]" >
+        <input
+          type="text"
+          [(ngModel)]="replyText[c.id]"
+          placeholder="Write a reply..."
+        />
+        <button (click)="addReply(c.id, blog.id)">Post Reply</button>
+      </div>
+
+      <div class="replies" *ngIf="c.replies && c.replies.length">
+        <div class="reply" *ngFor="let reply of c.replies">
+          <label
+            >↳ {{ reply.user_name }} ({{
+              reply.created_at | date : "short"
+            }})</label
+          >
+          <p>{{ reply.content }}</p>
+          <label (click)="toggleCommentReaction(reply.id)">Like</label>
+          <span *ngIf="commentReactions[reply.id]"
+            >Likes: {{ commentReactions[reply.id].likes }}</span
+          >
+        </div>
+      </div>
+    </div>
+    <label (click)="toggleComments(blog.id)" >Show less</label>
+  </div>
+</div>
+
+    </div>
+  </div>
+</div>
+
+<ng-template #noBlogs>
+  <p>No blogs found.</p>
+</ng-template>

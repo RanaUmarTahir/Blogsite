@@ -1,0 +1,12 @@
+<div class="home-container">
+  <div class="overlay">
+    <h1>BlogSite</h1>
+    <p>Do Something Great</p>
+    <div class="buttons">
+      <button *ngIf="!isAuthenticated" type="button" routerLink="/login">Login</button>
+      <button *ngIf="!isAuthenticated" type="button" routerLink="/signup">Signup</button>
+       <button *ngIf="isAuthenticated" type="button" routerLink="/create-blog">Create Blog</button>
+    </div>
+  </div>
+</div>
+<app-blogs></app-blogs>
